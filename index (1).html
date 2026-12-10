@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WATTI – Wattage Analytics &amp; Tracking</title>
+<meta name="description" content="WATTI shows your live power use, energy consumption and estimated Meralco bill. Get it on Android or iPhone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#060b14; --card:#0c1524; --line:#1a2740; --text:#eaf1fb; --muted:#8a9bb5;
+  --cyan:#22b8e0; --green:#1fd18b; --amber:#f2b84b;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);
+  background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(34,184,224,.14),transparent 60%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.45rem var(--head);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.navlinks{display:flex;align-items:center;gap:26px;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:14px 22px;font:700 1rem var(--head);
+  text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;color:var(--text);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--cyan);color:#04202a}
+.btn-primary:hover{background:#4cc8ea}
+.btn-ghost{border-color:#2b3d5e}
+.btn-ghost:hover{background:#101c31}
+.hero{max-width:44rem;padding:80px 0 96px}
+.pill{display:inline-block;background:#0e2230;border:1px solid #17475a;color:var(--cyan);border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:500}
+h1{font:700 clamp(2.6rem,6vw,4.6rem)/1.02 var(--head);letter-spacing:-.03em;margin:22px 0}
+h1 span{color:var(--green)}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34rem}
+.lead b{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 18px}
+.note{color:var(--muted);font-size:.9rem}
+
+/* live meter card */
+.meter{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.meter header{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 0 4px rgba(31,209,139,.18)}
+.watts{font:600 clamp(3.4rem,8vw,5.2rem)/1.1 var(--mono);letter-spacing:-.04em}
+.watts small{font-size:1.6rem;color:var(--cyan);margin-left:8px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:72px;margin:18px 0 22px}
+.bars i{flex:1;background:linear-gradient(var(--cyan),#126a85);border-radius:4px 4px 0 0;opacity:.9}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#09111e}
+.stat span{display:block;color:var(--muted);font-size:.82rem}
+.stat b{font:600 1.35rem var(--mono);color:var(--green)}
+.sample{color:var(--muted);font-size:.78rem;margin-top:14px}
+
+/* download */
+.get{padding:72px 0;border-top:1px solid var(--line)}
+.get h2,.feat h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:10px}
+.get>.wrap>p{color:var(--muted);margin-bottom:34px;max-width:36rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.opt h3{font:700 1.5rem var(--head);display:flex;align-items:center;gap:12px}
+.opt h3 svg{width:28px;height:28px;color:var(--green)}
+.opt p{color:var(--muted);flex:1}
+.opt .btn{align-self:flex-start}
+
+/* features */
+.feat{padding:72px 0 90px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.grid div{border-left:3px solid var(--cyan);padding:4px 0 4px 18px}
+.grid h3{font:700 1.15rem var(--head);margin-bottom:4px}
+.grid p{color:var(--muted);font-size:.96rem}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+
+/* iPhone dialog */
+dialog{margin:auto;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--text);border:1px solid #2b3d5e;border-radius:22px;padding:30px}
+dialog::backdrop{background:rgba(2,6,12,.75);backdrop-filter:blur(3px)}
+dialog h2{font:700 1.6rem var(--head);margin-bottom:6px}
+dialog>p{color:var(--muted)}
+dialog ol{margin:22px 0 26px;padding-left:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+dialog li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+dialog li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:#0e2230;border:1px solid #17475a;color:var(--cyan);display:grid;place-items:center;font:600 .95rem var(--mono)}
+dialog li b{font-weight:500;color:var(--text)}
+dialog li span{color:var(--muted)}
+.dbtns{display:flex;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:36px}
+  .opts{grid-template-columns:1fr}
+  .navlinks a:not(.btn){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top" aria-label="WATTI home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#22b8e0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+      WATTI
+    </a>
+    <div class="navlinks">
+      <a href="#features">Features</a>
+      <a class="btn btn-primary" href="#top" style="padding:10px 18px">Download</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <span class="pill">Live data from your own meter</span>
+        <h1>See what your home costs, <span>watt by watt.</span></h1>
+        <p class="lead">WATTI tracks your <b>active power, current and energy use</b>, then turns it into an estimated Meralco bill so you can stay under your monthly budget.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://median.co/share/xlmoomr#apk" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18a1 1 0 0 0 1 1h1v3a1.5 1.5 0 0 0 3 0v-3h2v3a1.5 1.5 0 0 0 3 0v-3h1a1 1 0 0 0 1-1V8H6v10Zm-3.5-9A1.5 1.5 0 0 0 1 10.5v5a1.5 1.5 0 0 0 3 0v-5A1.5 1.5 0 0 0 2.5 9Zm19 0a1.5 1.5 0 0 0-1.5 1.5v5a1.5 1.5 0 0 0 3 0v-5A1.5 1.5 0 0 0 21.5 9ZM15.5 2.2l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0 0 12 1.2c-.6 0-1.2.1-1.8.3L8.7 0l-.7.7 1.3 1.3A5.9 5.9 0 0 0 6 7h12a5.9 5.9 0 0 0-2.5-4.8ZM10 5.2a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>
+            Download for Android
+          </a>
+          <button class="btn btn-ghost" type="button" id="iosBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.100 6.900 4.500 7.900 3.700 9.500c-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.300 2.500 1.300-.1 1.800-.8 3.400-.8s2 .8 3.400.8c1.400 0 2.300-1.200 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.700-1-2.700-4.200ZM14 5.100c.7-.9 1.200-2 1.100-3.200-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.300-.6 3-1.500Z"/></svg>
+            Get it on iPhone
+          </button>
+        </div>
+        <p class="note">Android installs the app file. iPhone opens WATTI in Safari and adds it to your Home Screen.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2>What you can track</h2>
+    <div class="grid">
+      <div><h3>Live power</h3><p>Active power in watts and kilowatts, with your line current in amps.</p></div>
+      <div><h3>Energy used</h3><p>Total kWh for your current billing period.</p></div>
+      <div><h3>Estimated bill</h3><p>Your use multiplied by the Meralco rate. An estimate, not an official bill.</p></div>
+      <div><h3>Budget cap</h3><p>Set a monthly limit from ₱1 to ₱100,000 and keep your spending in check.</p></div>
+      <div><h3>24-hour graph</h3><p>See how much energy you use in each hour of the day.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">WATTI – Wattage Analytics &amp; Tracking. Bill amounts are estimates only and are not an official Meralco bill.</div></footer>
+
+<dialog id="iosDialog" aria-labelledby="iosTitle">
+  <h2 id="iosTitle">Add WATTI to your iPhone</h2>
+  <p>Use Safari. Other browsers can’t add it to the Home Screen.</p>
+  <ol>
+    <li><div><b>Open WATTI in Safari</b><br><span>Tap the button below.</span></div></li>
+    <li><div><b>Tap the Share icon</b><br><span>The square with an arrow pointing up, at the bottom of the screen.</span></div></li>
+    <li><div><b>Choose “Add to Home Screen”</b><br><span>Scroll down in the menu if you don’t see it.</span></div></li>
+    <li><div><b>Tap “Add”</b><br><span>WATTI now appears on your Home Screen like any other app.</span></div></li>
+  </ol>
+  <div class="dbtns">
+    <a class="btn btn-primary" href="https://watti-watti-watti.ai.studio" rel="noopener">Open WATTI</a>
+    <button class="btn btn-ghost" type="button" id="closeDlg">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('iosDialog');
+  function open(){ if(dlg.showModal){dlg.showModal();} else {dlg.setAttribute('open','');} }
+  document.getElementById('iosBtn').addEventListener('click',open);
+  document.getElementById('closeDlg').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
