@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WATTI – Wattage Analytics &amp; Tracking</title>
+<meta name="description" content="WATTI shows your real-time power use and estimated current bill to help you manage your monthly budget.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0d1422;--line:#1d2b45;--text:#eef2fb;--muted:#8d9cbd;--cyan:#22b8e0;--green:#1fd18a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 90% 0,#0c1b2b,transparent) var(--bg);color:var(--text);font:18px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:1388px;margin:auto;padding:0 24px}
+h1,h2,h3,.logo,.btn{font-family:"Space Grotesk",system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.logo{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}
+.logo svg{width:32px;height:36px;stroke:var(--cyan);fill:none;stroke-width:2.2;stroke-linejoin:round}
+.links{display:flex;align-items:center;gap:32px;font-size:20px}
+.links .feat{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px;border-radius:14px;border:1px solid var(--line);font-weight:700;font-size:19px}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06121c}
+.hero{padding-top:96px;padding-bottom:120px}
+.pill{display:inline-block;padding:8px 18px;border-radius:99px;border:1px solid #17405a;background:#0c2030;color:var(--cyan)}
+h1{font-size:clamp(42px,6vw,92px);line-height:1.04;letter-spacing:-.02em;margin:36px 0 30px;max-width:11.5em}
+h1 span{color:var(--green)}
+.lead{font-size:clamp(19px,2vw,24px);color:var(--muted);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:18px;margin:40px 0 24px;scroll-margin-top:40px}
+.note{color:var(--muted)}
+#features{padding-top:56px;padding-bottom:96px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px}
+h3{font-size:24px;margin-bottom:10px;color:var(--cyan)}
+article p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted);font-size:16px}
+@media(max-width:560px){.links .feat{display:none}.links .btn{min-height:44px;padding:8px 18px;font-size:16px}.hero{padding-top:48px}.cta .btn{width:100%}}
+dialog{margin:auto;width:min(90vw,420px);padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:26px;margin-bottom:12px}
+dialog .btn{width:100%;margin-top:14px;background-color:transparent;color:var(--text);cursor:pointer}
+dialog .btn.primary{background-color:var(--cyan);color:#06121c}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 2 3 16h8l-1 10 11-15h-8z"/></svg>WATTI</a>
+  <div class="links">
+    <a class="feat" href="#features">Features</a>
+    <a class="btn primary" href="#download">Download</a>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap hero">
+    <p class="pill">Your live energy consumption</p>
+    <h1>See your home’s power use <span>at a glance.</span></h1>
+    <p class="lead">WATTI shows your real-time power use and estimated current bill to help you manage your monthly budget.</p>
+    <div class="cta" id="download">
+      <a class="btn primary" href="https://median.co/share/qdkrodq#apk">Download for Android</a>
+      <a class="btn" id="ios" href="https://watti-watti-watti.ai.studio/">Get it on iPhone</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <article><h3>Live telemetry</h3><p>Watch your real-time power, current, and total energy use update second by second.</p></article>
+      <article><h3>Estimated bill</h3><p>See how much your usage costs so far and set a monthly spending limit to stay on budget.</p></article>
+      <article><h3>Historical consumption</h3><p>Check your 24-hour energy chart to spot peak usage hours and daily consumption trends.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>WATTI – Wattage Analytics &amp; Tracking</footer>
+<dialog id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">Before you continue</h2>
+  <p>When WATTI opens, tap the blue <strong>Install WATTI</strong> button in the upper left.</p>
+  <a class="btn primary" href="https://watti-watti-watti.ai.studio/">Proceed to WATTI</a>
+  <form method="dialog"><button class="btn">Cancel</button></form>
+</dialog>
+<script>
+document.getElementById('ios').addEventListener('click',function(e){
+  var d=document.getElementById('guide');
+  if(d.showModal){e.preventDefault();d.showModal();}
+});
+</script>
+</body>
+</html>
